@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anna's Wedding Palette · Capri Brights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --butter: #F3DE8A;
+    --butter-soft: #F9EDC2;
+    --french-blue: #8FB4D9;
+    --french-blue-soft: #C9DCEE;
+    --cream: #FBF8F0;
+    --navy: #22405C;
+    --rattan: #C9A87A;
+    --sand: #EAE0CC;
+    --ink: #2B3A48;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.65;
+  }
+  h1, h2, h3 { font-family: 'Marcellus', serif; font-weight: 400; }
+
+  /* Awning stripe device */
+  .awning {
+    height: 26px;
+    background: repeating-linear-gradient(90deg,
+      var(--butter) 0 44px,
+      var(--cream) 44px 88px);
+    border-bottom: 1px solid rgba(34,64,92,.15);
+  }
+  .awning.blue {
+    background: repeating-linear-gradient(90deg,
+      var(--french-blue) 0 44px,
+      var(--cream) 44px 88px);
+  }
+
+  header {
+    text-align: center;
+    padding: 72px 24px 56px;
+  }
+  .eyebrow {
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    font-size: .72rem;
+    color: var(--navy);
+    margin-bottom: 18px;
+  }
+  header h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+  header p {
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+  }
+
+  section { max-width: 1000px; margin: 0 auto; padding: 56px 24px; }
+  section h2 {
+    color: var(--navy);
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+  }
+  .rule {
+    width: 56px; height: 3px;
+    background: var(--butter);
+    margin: 0 0 28px;
+  }
+
+  .why p { max-width: 720px; margin-bottom: 16px; }
+
+  /* Swatch cards */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+  }
+  .swatch {
+    background: #fff;
+    border: 1px solid rgba(34,64,92,.12);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(34,64,92,.06);
+  }
+  .chip { height: 110px; }
+  .swatch .info { padding: 16px 16px 20px; }
+  .swatch h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 2px; }
+  .swatch .hex {
+    font-size: .75rem;
+    letter-spacing: .12em;
+    color: #8a94a0;
+    margin-bottom: 10px;
+  }
+  .swatch .share {
+    display: inline-block;
+    font-size: .68rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--navy);
+    border: 1px solid rgba(34,64,92,.25);
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+  }
+  .swatch p { font-size: .9rem; }
+
+  /* Attire */
+  .attire { display: grid; gap: 18px; }
+  .role {
+    background: #fff;
+    border: 1px solid rgba(34,64,92,.12);
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 10px 1fr;
+    overflow: hidden;
+  }
+  .role .body { padding: 20px 22px; }
+  .role h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 4px; }
+  .role .wear {
+    font-size: .78rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #8a94a0;
+    margin-bottom: 8px;
+  }
+  .role p { font-size: .95rem; max-width: 720px; }
+
+  /* Proportions strip */
+  .proportion {
+    display: flex;
+    height: 54px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(34,64,92,.15);
+    margin-top: 24px;
+  }
+  .proportion div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .7rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .p-navy { color: #fff !important; }
+
+  .avoid {
+    background: var(--french-blue-soft);
+    border-radius: 10px;
+    padding: 22px 24px;
+    max-width: 720px;
+  }
+  .avoid strong { color: var(--navy); }
+
+  /* Color menus */
+  .grid-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(34,64,92,.15);
+    margin-bottom: 10px;
+  }
+  .grid-strip .cell { height: 96px; }
+  .grid-labels {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+  .grid-labels div {
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #6b7783;
+    line-height: 1.4;
+  }
+  .menu-note { font-size: .88rem; max-width: 720px; }
+
+  /* Palette options */
+  .option { margin-bottom: 44px; }
+  .option h3 {
+    font-size: 1.35rem;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .option .tagline {
+    font-size: .95rem;
+    color: #6b7783;
+    margin-bottom: 18px;
+  }
+  .option ul { list-style: none; max-width: 720px; }
+  .option li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(34,64,92,.08);
+    font-size: .95rem;
+  }
+  .option li strong { color: var(--navy); font-weight: 500; }
+
+  /* Process section */
+  .phase {
+    font-size: .72rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: #8a94a0;
+    margin: 40px 0 6px;
+  }
+  .phase-title {
+    font-family: 'Marcellus', serif;
+    font-size: 1.3rem;
+    color: var(--navy);
+    margin-bottom: 18px;
+  }
+  .step {
+    background: #fff;
+    border: 1px solid rgba(34,64,92,.12);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+  }
+  .step .num {
+    font-family: 'Marcellus', serif;
+    color: var(--rattan);
+    font-size: .95rem;
+    margin-right: 8px;
+  }
+  .step h4 {
+    display: inline;
+    font-family: 'Marcellus', serif;
+    font-weight: 400;
+    font-size: 1.05rem;
+    color: var(--navy);
+  }
+  .step p { font-size: .93rem; margin-top: 8px; max-width: 760px; }
+  .tag {
+    display: inline-block;
+    font-size: .64rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-top: 10px;
+  }
+  .tag.done { background: var(--butter-soft); color: var(--navy); }
+  .tag.todo { background: var(--french-blue-soft); color: var(--navy); }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 8px;
+  }
+  .facts span {
+    font-size: .78rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    background: #fff;
+    border: 1px solid rgba(34,64,92,.2);
+    border-radius: 999px;
+    padding: 5px 14px;
+    color: var(--navy);
+  }
+
+  .sources { list-style: none; max-width: 760px; }
+  .sources li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(34,64,92,.08);
+    font-size: .92rem;
+  }
+  .sources a { color: var(--navy); }
+  .checklist { list-style: none; max-width: 760px; }
+  .checklist li {
+    padding: 9px 0 9px 30px;
+    position: relative;
+    font-size: .95rem;
+    border-bottom: 1px solid rgba(34,64,92,.08);
+  }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 13px;
+    width: 14px; height: 14px;
+    border: 2px solid var(--french-blue);
+    border-radius: 4px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 24px 56px;
+    font-size: .8rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #8a94a0;
+  }
+
+  @media (max-width: 560px) {
+    .proportion div { font-size: .55rem; }
+    .grid-strip .cell { height: 70px; }
+    .grid-labels div { font-size: .55rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="awning"></div>
+
+<header>
+  <div class="eyebrow">Anna's Wedding · Columbia Yacht Club</div>
+  <h1>The Capri Brights Palette</h1>
+  <p>Butter yellow against sky and cerulean blue, with warm cream, fresh greenery and rattan. Your board's Riviera at its brightest.</p>
+</header>
+
+<div class="awning blue"></div>
+
+<section class="why">
+  <h2>Why this palette</h2>
+  <div class="rule"></div>
+  <p>Your board is remarkably consistent. Nearly every pin repeats the same three ideas: a soft butter yellow (never neon lemon), a sky-to-French blue, and a large amount of warm white space. Navy shows up only in small doses, in rope motifs, monograms, and calligraphy, and natural textures like rattan, jute, and sand keep everything from reading as flat or preppy.</p>
+  <p>The palette below simply names what the board already chose. The proportions matter as much as the colors: cream is the canvas, yellow is the star, the blues are the counterweight, and greenery and naturals are the trim. Hold those ratios and everything from invitations to attire will match the board automatically.</p>
+</section>
+
+<section>
+  <h2>The colors</h2>
+  <div class="rule"></div>
+  <div class="swatches">
+    <div class="swatch">
+      <div class="chip" style="background: var(--butter);"></div>
+      <div class="info">
+        <h3>Butter Yellow</h3>
+        <div class="hex">#F3DE8A</div>
+        <div class="share">Primary accent · ~25%</div>
+        <p>Umbrella and cabana stripes, table runners, napkins, florals (ranunculus, orchids, marigolds), lemons as decor. The color that carries the theme, and the bridesmaids.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background: #87C5DF;"></div>
+      <div class="info">
+        <h3>Sky Blue</h3>
+        <div class="hex">#87C5DF</div>
+        <div class="share">Secondary · ~10%</div>
+        <p>Striped tablecloths, awnings, invitation accents, and the mothers' side of the wardrobe. The counterweight that keeps all that yellow feeling coastal, not lemonade stand.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background: var(--cream); border-bottom: 1px solid rgba(34,64,92,.08);"></div>
+      <div class="info">
+        <h3>Warm Cream</h3>
+        <div class="hex">#FBF8F0</div>
+        <div class="share">Base · ~50%</div>
+        <p>Linens, the dress, hydrangea walls, umbrella fringe. The largest surface area by far; the stripes only work against generous white space.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background: #1A5E96;"></div>
+      <div class="info">
+        <h3>Dark Capri</h3>
+        <div class="hex">#1A5E96</div>
+        <div class="share">Anchor · ~5%</div>
+        <p>Glassware, monograms and calligraphy, ribbon, and the darkest step of the mothers' ramp. All the depth navy gave the original palette, without the navy.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background: #7E9D6B;"></div>
+      <div class="info">
+        <h3>Leaf Green</h3>
+        <div class="hex">#7E9D6B</div>
+        <div class="share">Greenery · ~5%</div>
+        <p>Bouquet greens, lemon leaf, palms and potted plants. Not a dress color; it's the live layer that makes the yellows and blues read garden-fresh.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background: var(--rattan);"></div>
+      <div class="info">
+        <h3>Rattan &amp; Sand</h3>
+        <div class="hex">#C9A87A</div>
+        <div class="share">Texture layer · ~5%</div>
+        <p>Chairs, jute rugs, baskets, pampas, oyster place cards, unfinished wood. The layer that keeps the palette from feeling flat.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="proportion" aria-label="Palette proportions">
+    <div style="background: var(--cream); flex: 50;">Cream 50%</div>
+    <div style="background: var(--butter); flex: 25;">Butter 25%</div>
+    <div style="background: #87C5DF; flex: 10;">Sky 10%</div>
+    <div class="p-navy" style="background: #1A5E96; flex: 5;">5%</div>
+    <div style="background: #7E9D6B; flex: 5;">5%</div>
+    <div style="background: var(--rattan); flex: 5;">5%</div>
+  </div>
+</section>
+
+<div class="awning"></div>
+
+<section>
+  <h2>Who wears what</h2>
+  <div class="rule"></div>
+  <div class="attire">
+
+    <div class="role">
+      <div class="bar" style="background: var(--cream); border-right: 1px solid rgba(34,64,92,.1);"></div>
+      <div class="body">
+        <h3>Bride</h3>
+        <div class="wear">Champagne and white</div>
+        <p>Your gown is the fixed reference point. Anything that photographs as white, cream or champagne is reserved for you; everyone else's rules below exist to protect that.</p>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="bar" style="background: var(--butter);"></div>
+      <div class="body">
+        <h3>Bridesmaids</h3>
+        <div class="wear">Yellow, from a menu of solids and patterns</div>
+        <p>Every bridesmaid picks her own look from the yellow menu: a solid from the shade range, or one of the pattern directions. Every shade is clearly yellow, nowhere close to white, so nobody drifts toward bridal territory and the group reads as one sunny family with real variety.</p>
+        <p class="menu-note" style="margin-top:12px; margin-bottom:6px;"><strong>Solid shades:</strong></p>
+        <div class="grid-strip">
+          <div class="cell" style="background:#F3DE8A;"></div>
+          <div class="cell" style="background:#E1E39B;"></div>
+          <div class="cell" style="background:#F0D462;"></div>
+          <div class="cell" style="background:#E8C64A;"></div>
+          <div class="cell" style="background:#E2B93B;"></div>
+          <div class="cell" style="background:#D9D06B;"></div>
+        </div>
+        <div class="grid-labels">
+          <div>Butter<br>#F3DE8A</div>
+          <div>Lemongrass<br>#E1E39B</div>
+          <div>Daffodil<br>#F0D462</div>
+          <div>Sunbeam<br>#E8C64A</div>
+          <div>Marigold<br>#E2B93B</div>
+          <div>Citron<br>#D9D06B</div>
+        </div>
+        <p class="menu-note">Patterns are ok: any formal floral or abstract print that stays mainly in these yellows, with a ground that is never white or ivory. Menu rules: floor-length black tie, any silhouette, duplicates welcome. Everyone sends a first and second choice with a photo before ordering, then the group gets approved together.</p>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="bar" style="background: #2A7FBF;"></div>
+      <div class="body">
+        <h3>Mothers of the Bride &amp; Groom</h3>
+        <div class="wear">Each picks her own blue from the mothers' menu</div>
+        <p>Both mothers choose from one blue ramp: a single hue stepped from lightest to darkest, the way a design system tokenizes a color. Every step is the same Capri blue family, so any two picks are automatically cohesive. The ramp starts at Blue 200 on purpose; anything lighter drifts toward white and bridal territory. Rule of thumb: the two mothers choose steps at least two apart (say, 200 and 500), so the looks read related but clearly distinct. By tradition the mother of the bride picks first.</p>
+        <div class="grid-strip" style="margin-top: 14px; grid-template-columns: repeat(5, 1fr);">
+          <div class="cell" style="background:#94C6E5;"></div>
+          <div class="cell" style="background:#69ADD8;"></div>
+          <div class="cell" style="background:#4595CB;"></div>
+          <div class="cell" style="background:#2A7FBF;"></div>
+          <div class="cell" style="background:#1A5E96;"></div>
+        </div>
+        <div class="grid-labels" style="grid-template-columns: repeat(5, 1fr);">
+          <div>Blue 200<br>#94C6E5</div>
+          <div>Blue 300<br>#69ADD8</div>
+          <div>Blue 400<br>#4595CB</div>
+          <div>Blue 500 · Cerulean<br>#2A7FBF</div>
+          <div>Blue 600 · Dark Capri<br>#1A5E96</div>
+        </div>
+        <p class="menu-note">Menu rules: no bridal creams or champagne, no yellow (that belongs to the bridesmaids), dressier fabric than the maids. Rich fabric, embroidery or tone-on-tone pattern welcome. Both send a photo or swatch before ordering so the two looks are confirmed together.</p>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="bar" style="background: var(--french-blue-soft);"></div>
+      <div class="body">
+        <h3>Stepmothers</h3>
+        <div class="wear">Same menu, after the mothers choose</div>
+        <p>Stepmothers pick from the same mothers' menu once the two mothers have chosen, taking a shade clearly different from the mother on their side. Everyone gets a real choice, no one matches, and no one has to negotiate.</p>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="bar" style="background: var(--butter-soft);"></div>
+      <div class="body">
+        <h3>Flower Girl</h3>
+        <div class="wear">Cream with a butter sash</div>
+        <p>A cream dress with a butter sash or bow echoes the bride while pointing to the bridesmaids. Coordinate the cream with the bride since it borders her reserved colors. A tiny fringed parasol instead of a basket would be very on-board.</p>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="bar" style="background: #1b1b1b;"></div>
+      <div class="body">
+        <h3>Groom &amp; Groomsmen</h3>
+        <div class="wear">Black tuxedos</div>
+        <p>Black tuxedos, white formal shirts, black bow ties. The groom stands apart through a boutonniere or subtle lapel detail, not a different suit color. Palette color appears only in butter or blue boutonnieres and pocket squares.</p>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="bar" style="background: var(--rattan);"></div>
+      <div class="body">
+        <h3>Fathers &amp; Ring Bearer</h3>
+        <div class="wear">Black tie, simplified for the littlest</div>
+        <p>Fathers and other VIP men match the groomsmen's formality in black tie, with boutonnieres to mark family. A ring bearer wears age-appropriate formal wear with a simple butter or blue accessory.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="avoid" style="margin-top: 32px;">
+    <strong>One thing to avoid:</strong> orange and coral. They appear in two or three pins but fight the softness of the butter yellow. If a warm pop is ever needed, use the rattan and sand tones instead.
+  </div>
+</section>
+
+<div class="awning"></div>
+
+<section>
+  <h2>Alternate palettes</h2>
+  <div class="rule"></div>
+  <p style="max-width:720px; margin-bottom:36px;">Two earlier versions of the same Riviera story, kept for comparison. Each swaps the anchor color; Capri Brights above is the one that won.</p>
+
+  <div class="option">
+    <h3>Option 1 · Original</h3>
+    <div class="tagline">Navy anchors in decor only: rope motifs, monograms, calligraphy.</div>
+    <div class="grid-strip" style="grid-template-columns: repeat(5, 1fr);">
+      <div class="cell" style="background:#FBF8F0;"></div>
+      <div class="cell" style="background:#F3DE8A;"></div>
+      <div class="cell" style="background:#8FB4D9;"></div>
+      <div class="cell" style="background:#22405C;"></div>
+      <div class="cell" style="background:#C9A87A;"></div>
+    </div>
+    <div class="grid-labels" style="grid-template-columns: repeat(5, 1fr);">
+      <div>Warm Cream<br>#FBF8F0</div>
+      <div>Butter Yellow<br>#F3DE8A</div>
+      <div>French Blue<br>#8FB4D9</div>
+      <div>Navy<br>#22405C</div>
+      <div>Rattan<br>#C9A87A</div>
+    </div>
+    <ul>
+      <li><strong>Mothers' menu fit:</strong> the dusty blue and powder end keeps the softness; navy stays in paper and decor since you found it heavy for summer.</li>
+    </ul>
+  </div>
+
+  <div class="option">
+    <h3>Option 2 · Teal Tide</h3>
+    <div class="tagline">Deep teal replaces navy. Richer and more alive for summer, still dark enough to ground the pastels.</div>
+    <div class="grid-strip" style="grid-template-columns: repeat(5, 1fr);">
+      <div class="cell" style="background:#FBF8F0;"></div>
+      <div class="cell" style="background:#F3DE8A;"></div>
+      <div class="cell" style="background:#8FB4D9;"></div>
+      <div class="cell" style="background:#1D6E6E;"></div>
+      <div class="cell" style="background:#C9A87A;"></div>
+    </div>
+    <div class="grid-labels" style="grid-template-columns: repeat(5, 1fr);">
+      <div>Warm Cream<br>#FBF8F0</div>
+      <div>Butter Yellow<br>#F3DE8A</div>
+      <div>French Blue<br>#8FB4D9</div>
+      <div>Deep Teal<br>#1D6E6E</div>
+      <div>Rattan<br>#C9A87A</div>
+    </div>
+    <ul>
+      <li><strong>Mothers' menu fit:</strong> in this version the mothers' menu stretches into lagoon and deep teal for its statement end.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="awning blue"></div>
+
+<section>
+  <h2>The professional process, step by step</h2>
+  <div class="rule"></div>
+  <p style="max-width:760px;">The palettes above are the output. This section shows the process that produces them, so you can repeat it with any inspiration. It follows the 15-step framework in Cathryn Haight's wedding color guide for The Knot, applied to your real wedding below. Where a step needs something only you can do in person, it's marked as your move.</p>
+  <div class="facts">
+    <span>Columbia Yacht Club · Monroe Harbor</span>
+    <span>Labor Day weekend</span>
+    <span>Black tie</span>
+    <span>Champagne + white gown</span>
+  </div>
+
+  <div class="phase">Phase 1 · Steps 1 to 7</div>
+  <div class="phase-title">Discover your visual language</div>
+
+  <div class="step">
+    <span class="num">01</span><h4>Build the inspiration canvas</h4>
+    <p>Collect references before committing to a color. Your Pinterest board already is this step: umbrella stripes, lemons on linen, sails, harbor blues, warm white space.</p>
+    <span class="tag done">Done, your board</span>
+  </div>
+  <div class="step">
+    <span class="num">02</span><h4>Compare familiar color combinations</h4>
+    <p>Test established pairings and name what each is missing. Yellow + white is sweet but loses the waterfront. Blue + white is nautical but loses the warmth. Yellow + blue + cream keeps both, so that combination moves forward.</p>
+  </div>
+  <div class="step">
+    <span class="num">03</span><h4>Study wedding photography</h4>
+    <p>Look at how colors behave on real people and real tables, not just in flat lays. Two real weddings at your venue are linked in the sources below, so you can see how color photographs on the ship itself.</p>
+    <span class="tag todo">Your move: browse both galleries</span>
+  </div>
+  <div class="step">
+    <span class="num">04</span><h4>Observe the venue</h4>
+    <p>Columbia Yacht Club supplies lake and sky blues, harbor water, warm timber and skyline views for free. Butter yellow is the one color the venue doesn't provide, which is exactly why it works as your signature: the setting carries the blue, you add the sunshine.</p>
+    <span class="tag todo">Your move: confirm rooms and deck lighting at the walkthrough</span>
+  </div>
+  <div class="step">
+    <span class="num">05</span><h4>Apply an artist's eye</h4>
+    <p>Study light and dark versions of the same colors. Your board is almost entirely light and airy. A black-tie evening needs some depth so the champagne and white gown stays the luminous thing in the room. That's the real job of the dark anchor color, whichever option you pick above.</p>
+  </div>
+  <div class="step">
+    <span class="num">06</span><h4>Borrow from interior design</h4>
+    <p>Decide where color concentrates and where it rests. Stripes and lemons live on tables and paper; linens and architecture stay neutral. In attire, the stripes translate to solid fabrics or soft florals, never to striped dresses.</p>
+  </div>
+  <div class="step">
+    <span class="num">07</span><h4>Check personal style at home</h4>
+    <p>Lay a champagne or ivory fabric next to your favorite yellow and blue things at home, in both matte and shiny materials. Keep only colors you'd love without the wedding context.</p>
+    <span class="tag todo">Your move: not yet done, needs your actual stuff</span>
+  </div>
+
+  <div class="phase">Phase 2 · Steps 8 to 11</div>
+  <div class="phase-title">Filter and refine</div>
+
+  <div class="step">
+    <span class="num">08</span><h4>Edit the inspiration pool</h4>
+    <p>Filter by season and setting. Keep: butter yellow, the blues, cream, rattan textures, lemons, late-summer flowers. Reduce: literal sailor stripes in clothing, casual beach props at the evening event, and the few orange and coral pins.</p>
+  </div>
+  <div class="step">
+    <span class="num">09</span><h4>Refine for formality and mood</h4>
+    <p>This is the step that reconciles your board with your actual wedding. The board reads daytime beach club; your event is black tie on a city club ship. Keep the colors, upgrade the execution: satin, crepe and jacquard instead of cotton stripe, tuxedos as the formal anchor, and the playful striped elements saved for stationery, welcome party and rehearsal rather than evening attire. Style statement: Riviera black tie.</p>
+  </div>
+  <div class="step">
+    <span class="num">10</span><h4>Organize the references</h4>
+    <p>Group pins by function: attire, tables, paper goods, drinks and signage. A color can repeat across groups without every group using every color.</p>
+  </div>
+  <div class="step">
+    <span class="num">11</span><h4>Evaluate recurring themes</h4>
+    <p>Count what actually repeats. Butter yellow is in nearly every pin, blue is always beside it, and white space dominates. Your board already voted; the hierarchy on this page just writes it down.</p>
+  </div>
+
+  <div class="phase">Phase 3 · Steps 12 to 14</div>
+  <div class="phase-title">Build the color system</div>
+
+  <div class="step">
+    <span class="num">12</span><h4>Choose the hero colors</h4>
+    <p>Butter yellow plus one blue family. Each hero is a range, not a single hex: yellow reaches from butter to marigold for the bridesmaids, blue stepped from Blue 200 to dark Capri for the mothers. That's what makes the choice menus possible.</p>
+  </div>
+  <div class="step">
+    <span class="num">13</span><h4>Add secondary colors and set proportions</h4>
+    <p>The article's 60/30/10 heuristic is the same idea as the proportion strip above. It's a budget for intentional color in decor and florals, not a headcount for dresses. Tuxedos, the gown and neutral surfaces sit outside it.</p>
+  </div>
+  <div class="step">
+    <span class="num">14</span><h4>Choose an accent using color relationships</h4>
+    <p>Yellow and blue are already near-complements, so the contrast is built in. The accent extends the family instead of adding a third hue: rattan and sand for warmth. Coral would start a second color story your board never asked for.</p>
+  </div>
+
+  <div class="phase">Phase 4 · Step 15</div>
+  <div class="phase-title">See the party together</div>
+
+  <div class="step">
+    <span class="num">15</span><h4>Validate the palette as a real wedding party</h4>
+    <p>The two choice menus above are the paper version of this step. The real version is physical: swatches next to the actual gown, full-length photos from each person before ordering, and a check in daylight and evening light on the ship. The checklist below is this step turned into tasks.</p>
+    <span class="tag todo">Your move: the whole checklist</span>
+  </div>
+</section>
+
+<div class="awning"></div>
+
+<section>
+  <h2>Same process, different answer</h2>
+  <div class="rule"></div>
+  <p style="max-width:760px; margin-bottom:24px;">A separate worked example ran the same 15 steps on different inspiration images and landed on a blue-green story called botanical lakefront black tie. It's kept here as proof the process repeats, not as a recommendation; the full version lives in the handoff file.</p>
+  <div class="grid-strip">
+    <div class="cell" style="background:#A4B778;"></div>
+    <div class="cell" style="background:#809A2B;"></div>
+    <div class="cell" style="background:#67B5B9;"></div>
+    <div class="cell" style="background:#328B94;"></div>
+    <div class="cell" style="background:#183D65;"></div>
+    <div class="cell" style="background:#E1E39B;"></div>
+  </div>
+  <div class="grid-labels">
+    <div>Pear<br>#A4B778</div>
+    <div>Pistachio<br>#809A2B</div>
+    <div>Seaglass<br>#67B5B9</div>
+    <div>Lake teal<br>#328B94</div>
+    <div>Oxford<br>#183D65</div>
+    <div>Lemongrass<br>#E1E39B</div>
+  </div>
+</section>
+
+<section>
+  <h2>Before anyone orders a dress</h2>
+  <div class="rule"></div>
+  <ul class="checklist">
+    <li>Bring a physical sample or accurate photo of the actual gown to every color comparison.</li>
+    <li>Ask each mother and bridesmaid for a full-length photo and fabric swatch before buying.</li>
+    <li>Collect everyone's first and second choices, then approve the group lineup together.</li>
+    <li>Compare both mothers together: equal formality, distinct in shade, texture or pattern.</li>
+    <li>Photograph every yellow beside the champagne and white bridal fabric in daylight and flash; anything that drifts bridal gets swapped for a deeper shade from the menu.</li>
+    <li>Test the deeper blues on the ship under planned evening lighting so they don't disappear into black tuxedos.</li>
+    <li>Confirm hems, fabric movement and wind-friendly wraps for deck transitions.</li>
+    <li>Approve the whole lineup, then send the final ranges to the florist, photographer and stationer.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <div class="rule"></div>
+  <ul class="sources">
+    <li><a href="https://www.theknot.com/content/weddings-with-color">How to Pick Wedding Colors With Intention and Care</a> · Cathryn Haight, The Knot. The 15-step framework and the 60/30/10 heuristic. Verified Dec 29, 2026.</li>
+    <li><a href="https://www.theknot.com/content/mother-of-the-bride-attire">Mother-of-the-Bride Outfit Etiquette</a> · Sofia Deeb, The Knot, with stylist Julie Sabatino. Coordination and collaborative selection. Verified.</li>
+    <li><a href="https://www.brides.com/mother-of-the-groom-wedding-attire-colors-11793728">What Color Should the Mother of the Groom Wear?</a> · Cristina Montemayor, BRIDES, with stylist Vanessa Valiente. Verified.</li>
+    <li><a href="https://www.dariannabridal.com/blog/wedding-color-palettes-bride-groom-mother-father/">Wedding Color Palettes: Bride &amp; Groom, Mother &amp; Father</a> · Darianna Bridal &amp; Tuxedo. Retailer inspiration, secondary source. Verified.</li>
+    <li>How to Establish a Cohesive Color Palette for Your Wedding · BRIDES, attributed to planner Chanda Monique Daniels. Link could not be reopened Dec 29, 2026; claims need rechecking.</li>
+    <li><a href="https://www.columbiayachtclub.org/spaces">Columbia Yacht Club spaces</a> and <a href="https://www.columbiayachtclub.org/ship/photos">ship photo gallery</a>.</li>
+    <li>Real weddings at the venue: <a href="https://www.poephotography.com/blog/columbia-yacht-club-wedding/">Poe Photography</a> and <a href="https://lakeshoreinlove.com/wedding/columbia-yacht-club-wedding/">Lakeshore in Love</a>.</li>
+  </ul>
+</section>
+
+<div class="awning blue"></div>
+
+<footer>Capri Brights · Butter · Sky · Dark Capri · Cream</footer>
+
+</body>
+</html>
