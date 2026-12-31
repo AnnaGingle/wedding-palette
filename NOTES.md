@@ -33,3 +33,6 @@ Context for anyone (or any AI session) picking this up. The site is `index.html`
 - Evening-light test on the ship for dark capri next to black tuxedos
 - Collect first/second choices and photos from maids and mothers before any orders
 - Venue walkthrough for rooms and deck lighting
+
+## Dress search page
+- `dress-search.html` ("Finding your dress: notes from Anna") holds plain language search tips for moms and bridesmaids. It is linked from the bottom of the dress guidelines section on `outfits.html` and links back only to `outfits.html`. The same tips live in the Claude doc "Searching for dresses online".
