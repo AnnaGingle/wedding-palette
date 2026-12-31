@@ -23,6 +23,7 @@
   .n4 { grid-template-columns: repeat(4, 1fr); }
   .photos { display: grid; grid-template-columns: repeat(3, 150px); justify-content: center; gap: 20px; align-items: start; margin-top: 24px; }
   .photos.four { grid-template-columns: repeat(4, 150px); }
+  .photos.five { grid-template-columns: repeat(5, 150px); }
   .photos img, .soon { display: block; width: 100%; height: auto; aspect-ratio: 1 / 3; object-fit: cover; border-radius: 10px; }
   .soon { display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; background: #F5F6F7; border: 1px dashed rgba(34,64,92,.35); color: var(--navy); font-weight: 400; }
   figcaption { text-align: center; font-size: .9rem; color: #6b7783; margin-top: 8px; }
@@ -50,6 +51,8 @@
     .n4 { grid-template-columns: repeat(2, 1fr); }
     .photos { grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .photos.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .photos.five { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 8px; padding: 0 45px; }
+    .five figure { width: calc((100% - 16px) / 3); }
     .four .soon { font-size: .85rem; line-height: 1.35; padding: 4px; }
     .four figcaption { font-size: .8rem; line-height: 1.35; }
     .chip { height: 84px; }
@@ -95,7 +98,7 @@
 <h3 class="sub">Moms</h3>
 <p class="lead order">Choose the color you love most. We'd love for each mom to have a shade all her own.</p>
 <div class="swatches n4"><div class="swatch"><div class="chip" style="background:#B3D4EC"></div><h3>Powder blue</h3><div class="hex">#B3D4EC</div></div><div class="swatch"><div class="chip" style="background:#87C5DF"></div><h3>Sky</h3><div class="hex">#87C5DF</div></div><div class="swatch"><div class="chip" style="background:#9BB4C7"></div><h3>Light capri</h3><div class="hex">#9BB4C7</div></div><div class="swatch"><div class="chip" style="background:#1A5E96"></div><h3>Dark capri</h3><div class="hex">#1A5E96</div></div></div>
-<div class="photos four"><figure><div class="soon">Coming soon</div><figcaption>Example of powder blue</figcaption></figure><figure><img src="mom-silver-capri.jpg" width="200" height="600" alt="Floor-length one-shoulder gown in dusty silver blue satin"><figcaption>Example of light capri</figcaption></figure><figure><img src="mom-dark-capri.jpg" width="470" height="1510" alt="Floor-length strapless gown in dark blue satin with a tone-on-tone metallic floral pattern on the bodice and a matching wrap, on a dress form"><figcaption>Example of dark capri</figcaption></figure><figure><img style="object-position: top" src="mom-pattern.jpg" width="340" height="1149" alt="Floor-length strapless light blue satin gown with a painted floral print in yellow, pink, blue and green"><figcaption>Example of a mixed pattern</figcaption></figure></div>
+<div class="photos four five"><figure><div class="soon">Coming soon</div><figcaption>Example of powder blue</figcaption></figure><figure><img src="mom-silver-capri.jpg" width="200" height="600" alt="Floor-length one-shoulder gown in dusty silver blue satin"><figcaption>Example of light capri</figcaption></figure><figure><img src="mom-dark-capri.jpg" width="470" height="1510" alt="Floor-length strapless gown in dark blue satin with a tone-on-tone metallic floral pattern on the bodice and a matching wrap, on a dress form"><figcaption>Example of dark capri</figcaption></figure><figure><img style="object-position: top" src="mom-pattern.jpg" width="340" height="1149" alt="Floor-length strapless light blue satin gown with a painted floral print in yellow, pink, blue and green"><figcaption>Example of a mixed pattern</figcaption></figure><figure><img src="mom-lemon-pattern.jpg" width="469" height="1408" alt="Floor-length strapless light blue satin gown with a print of yellow lemons, green leaves and small white flowers"><figcaption>Example of a mixed pattern</figcaption></figure></div>
 <ul><li>Shades of one hue</li><li>Floor length</li><li><strong>Heavy, luminous fabric.</strong> Lightweight chiffon, satin or silk can look casual or like a sundress. Heavy fabrics, even silk, give light colors the structure and sheen needed for black tie.</li><li><strong>Don't go <em>too</em> pale.</strong> Very icy or pastel colors can blow out in direct afternoon sunlight on the water and look nearly white next to the bride.</li><li>Monochromatic patterns are welcome</li><li>No white backgrounds on prints</li><li>No heavy bling</li><li>No heavy beading with lace</li></ul>
 </section>
 <section>
