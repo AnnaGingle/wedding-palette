@@ -1,6 +1,6 @@
 # Wedding palette: project notes
 
-Context for anyone (or any AI session) picking this up. The site is `index.html`, deployed by GitHub Pages from main at https://annagingle.github.io/wedding-palette/. To change the site: edit index.html, commit, push to main; Pages updates in a minute or two.
+Context for anyone (or any AI session) picking this up. The site is `index.html` (the palette) plus `options.html` (options considered: the archived alternates), sharing `styles.css`, deployed by GitHub Pages from main at https://annagingle.github.io/wedding-palette/. To change the site: edit the pages, commit, push to main; Pages updates in a minute or two.
 
 ## The wedding
 - Columbia Yacht Club, Monroe Harbor, Chicago
@@ -24,8 +24,8 @@ Context for anyone (or any AI session) picking this up. The site is `index.html`
 
 ## History, briefly
 - Started from the user's Pinterest Riviera board: butter + French blue + cream (Riviera Coastal).
-- A handoff file from another AI documented The Knot's 15-step color process and a blue-green "botanical lakefront" worked example; the page walks all 15 steps and keeps that palette as an archived alternate.
-- Palette iterations: Riviera Coastal → botanical lakefront (rejected) → back to Riviera → Capri Brights (current). Navy and teal anchors are archived alternates on the page.
+- A handoff file from another AI documented The Knot's 15-step color process and a blue-green "botanical lakefront" worked example; the main page walks all 15 steps; that palette is archived on the options considered page.
+- Palette iterations: Riviera Coastal → botanical lakefront (rejected) → back to Riviera → Capri Brights (current). Navy and teal anchors, and the botanical lakefront example, are archived on the options considered page (`options.html`).
 - Two gown photos from The Bride and Groom (Columbus, MS) are embedded as examples: mint/yellow jacquard (bridesmaid pattern example) and deep blue jacquard (mothers' darkest option).
 
 ## Still to do in the real world (also on the page's checklist)
