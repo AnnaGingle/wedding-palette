@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<title>Anna's Wedding · Colors and outfits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: only light; --navy: #22405C; --ink: #2B3A48; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Jost', sans-serif; font-weight: 300; color: var(--ink); background: #fff; line-height: 1.65; }
+  h1, h2, h3 { font-family: 'Marcellus', serif; font-weight: 400; color: var(--navy); }
+  main { max-width: 1000px; margin: 0 auto; padding: 56px 24px 64px; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; }
+  h2 { font-size: 1.7rem; margin-bottom: 16px; }
+  section { margin-top: 52px; }
+  .swatches { display: grid; gap: 20px; }
+  .n5 { grid-template-columns: repeat(5, 1fr); }
+  .n3 { grid-template-columns: repeat(3, 1fr); }
+  .chip { height: 110px; border-radius: 10px; border: 1px solid rgba(34,64,92,.15); margin-bottom: 10px; }
+  .swatch h3 { font-size: 1.05rem; line-height: 1.3; }
+  .hex { font-size: .75rem; letter-spacing: .12em; color: #6b7783; }
+  ul { max-width: 720px; margin-top: 22px; padding-left: 1.2em; }
+  h2 + ul { margin-top: 0; }
+  li { margin-bottom: 8px; }
+  strong { font-weight: 500; color: var(--navy); }
+  @media (max-width: 560px) {
+    main { padding: 36px 18px 48px; }
+    .swatches { gap: 12px; }
+    .n5 { grid-template-columns: repeat(3, 1fr); }
+    .chip { height: 84px; }
+    .hex { letter-spacing: .06em; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Colors and outfits</h1>
+<section>
+<h2>Main palette</h2>
+<div class="swatches n5"><div class="swatch"><div class="chip" style="background:#2A7FBF"></div><h3>Capri blue</h3><div class="hex">#2A7FBF</div></div><div class="swatch"><div class="chip" style="background:#F6E5A1"></div><h3>Yellow</h3><div class="hex">#F6E5A1</div></div><div class="swatch"><div class="chip" style="background:#FBF8F0"></div><h3>Warm cream</h3><div class="hex">#FBF8F0</div></div><div class="swatch"><div class="chip" style="background:#7E9D6B"></div><h3>Leaf green</h3><div class="hex">#7E9D6B</div></div><div class="swatch"><div class="chip" style="background:#C9A87A"></div><h3>Rattan</h3><div class="hex">#C9A87A</div></div></div>
+<ul><li>Leaf green and rattan are textures</li></ul>
+</section>
+<section>
+<h2>Bride</h2>
+<p>White, champagne, lace, bling</p>
+</section>
+<section>
+<h2>Bridesmaids</h2>
+<div class="swatches n3"><div class="swatch"><div class="chip" style="background:#F6E5A1"></div><h3>Butter</h3><div class="hex">#F6E5A1</div></div><div class="swatch"><div class="chip" style="background:#F7E67F"></div><h3>Warm lemon</h3><div class="hex">#F7E67F</div></div><div class="swatch"><div class="chip" style="background:#F4EE9A"></div><h3>Primrose</h3><div class="hex">#F4EE9A</div></div></div>
+<ul><li><strong>Pale yellow.</strong> Warm, like evening sun on the water. It stands out from the lake and the black tuxedos, and makes the Capri look bluer.</li><li>Shades of one hue</li><li>Floor length</li><li><strong>Heavy, luminous fabric.</strong> Lightweight chiffon, satin or silk can look casual or like a sundress. Heavy fabrics, even silk, give light colors the structure and sheen needed for black tie.</li><li><strong>Don't go <em>too</em> pale.</strong> Very icy or pastel yellows can blow out in direct afternoon sunlight on the water and look nearly white next to the bride. Aim for a true butter yellow or warm lemon, not a whisper-pale cream.</li><li>Monochromatic patterns are welcome. Patterns with yellow and light blue could work too.</li><li>No heavy bling or sparkle</li></ul>
+</section>
+<section>
+<h2>Moms</h2>
+<div class="swatches n3"><div class="swatch"><div class="chip" style="background:#B3D4EC"></div><h3>Powder blue</h3><div class="hex">#B3D4EC</div></div><div class="swatch"><div class="chip" style="background:#87C5DF"></div><h3>Sky</h3><div class="hex">#87C5DF</div></div><div class="swatch"><div class="chip" style="background:#69ADD8"></div><h3>Light capri</h3><div class="hex">#69ADD8</div></div></div>
+<ul><li>Shades of one hue</li><li>Floor length</li><li><strong>Heavy, luminous fabric.</strong> Lightweight chiffon, satin or silk can look casual or like a sundress. Heavy fabrics, even silk, give light colors the structure and sheen needed for black tie.</li><li><strong>Don't go <em>too</em> pale.</strong> Very icy or pastel colors can blow out in direct afternoon sunlight on the water and look nearly white next to the bride.</li><li>Monochromatic patterns are welcome</li><li>No heavy bling or sparkle</li></ul>
+</section>
+<section>
+<h2>Suggestions for groomsmen</h2>
+<ul><li>Black tuxedos and white dress shirts</li><li>Classic accessories only: black bow ties and white pocket squares</li><li>Skip matching bright blue ties, which can lean prom-like</li></ul>
+</section>
+</main>
+</body>
+</html>
