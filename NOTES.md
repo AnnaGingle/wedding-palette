@@ -17,7 +17,7 @@ Context for anyone (or any AI session) picking this up. The site is `index.html`
 
 ## Attire decisions
 - Bridesmaids: all yellow, each picks her own shade from a six-yellow menu (butter, lemongrass, daffodil, sunbeam, marigold, citron; nothing close to white). Patterns are ok if mainly these yellows; the print's ground (background color) is never white or ivory. Any silhouette, duplicates fine.
-- Mothers: exactly three mothers, three options, each claims her own: light blue #94C6E5, Capri blue #4595CB, dark capri #1A5E96. One hue stepped light to dark so any combination coheres. MOB picks first.
+- Mothers: exactly three mothers, three options, each claims her own: light blue #94C6E5, Capri blue #2A7FBF, dark capri #1A5E96. One hue stepped light to dark so any combination coheres. MOB picks first.
 - Groom, groomsmen, fathers: black tuxedos, white shirts, black bow ties; color only in boutonnieres/pocket squares.
 - Flower girl: cream with butter sash. Ring bearer: formal, simple butter or blue accessory.
 - A dress code section on the page covers black tie once; role cards still repeat it (user said not to remove the repeats yet).
