@@ -11,13 +11,6 @@
 <style>
   :root {
     color-scheme: only light;
-    --butter: #F6E5A1;
-    --butter-soft: #F9EDC2;
-    --sky: #87C5DF;
-    --capri: #4595CB;
-    --dark-capri: #1A5E96;
-    --green: #7E9D6B;
-    --rattan: #C9A87A;
     --cream: #FBF8F0;
     --navy: #22405C;
     --ink: #2B3A48;
@@ -29,175 +22,213 @@
   .page-head h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); margin-bottom: 8px; }
   .page-head p { max-width: 560px; margin: 0 auto; }
   .variant { max-width: 960px; margin: 36px auto; padding: 0 20px; }
-  .variant-label {
-    font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
-    color: #8a7f68; margin-bottom: 4px;
-  }
+  .variant-label { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: #8a7f68; margin-bottom: 4px; }
   .variant-note { font-size: .9rem; color: #6f6a5d; margin-bottom: 12px; max-width: 680px; }
   .frame {
     background: var(--cream);
     border: 1px solid rgba(34,64,92,.18);
     border-radius: 14px;
-    padding: 40px 32px;
+    padding: 36px 32px;
     box-shadow: 0 4px 18px rgba(34,64,92,.08);
   }
-  .rule { width: 56px; height: 3px; background: var(--butter); margin: 0 0 24px; }
+  .frame > h2 { margin-bottom: 4px; }
+  .frame .sub { font-size: .9rem; color: #6b7783; margin-bottom: 24px; }
 
-  /* shared bits */
-  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-  .facts span {
-    font-size: .76rem; letter-spacing: .1em; text-transform: uppercase;
-    background: #fff; border: 1px solid rgba(34,64,92,.2);
-    border-radius: 999px; padding: 5px 14px; color: var(--navy);
+  /* Option A: labeled strips */
+  .group { margin-bottom: 22px; }
+  .group-title { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--navy); margin-bottom: 6px; }
+  .strip { display: flex; border-radius: 9px; overflow: hidden; border: 1px solid rgba(34,64,92,.16); height: 64px; }
+  .strip div { flex: 1; }
+  .strip-labels { display: flex; margin-top: 4px; }
+  .strip-labels div { flex: 1; font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: #8a94a0; text-align: center; line-height: 1.35; }
+
+  /* Option B: paint chip cards */
+  .chip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+  .paint-chip {
+    background: #fff; border: 1px solid rgba(34,64,92,.16); border-radius: 10px;
+    overflow: hidden; box-shadow: 0 3px 10px rgba(34,64,92,.07);
   }
-  .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(34,64,92,.2); vertical-align: -2px; }
+  .paint-chip .band { height: 44px; display: flex; align-items: flex-end; padding: 0 10px 4px; font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(34,64,92,.75); }
+  .paint-chip .band.dark { color: rgba(255,255,255,.9); }
+  .paint-chip .name { padding: 12px 14px; }
+  .paint-chip .name h3 { font-size: .98rem; margin-bottom: 1px; }
+  .paint-chip .name span { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #8a94a0; }
 
-  /* Variant A */
-  .overview-list { list-style: none; max-width: 680px; margin-top: 14px; }
-  .overview-list li { padding: 8px 0; border-bottom: 1px solid rgba(34,64,92,.08); font-size: .95rem; }
-  .overview-list strong { color: var(--navy); font-weight: 500; }
+  /* Option C: weighted mosaic */
+  .mosaic-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .mosaic-label { width: 92px; flex: none; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); text-align: right; line-height: 1.4; }
+  .mosaic { flex: 1; display: flex; border-radius: 9px; overflow: hidden; border: 1px solid rgba(34,64,92,.16); height: 56px; }
+  .mosaic div { display: flex; align-items: center; justify-content: center; font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; color: rgba(34,64,92,.8); }
+  .mosaic .dk { color: rgba(255,255,255,.92); }
+  .mosaic-cap { font-size: .78rem; color: #8a94a0; margin: 2px 0 0 106px; }
 
-  /* Variant B */
-  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 18px; }
-  .ov-card {
-    display: block; text-decoration: none; color: var(--ink);
-    background: #fff; border: 1px solid rgba(34,64,92,.14);
-    border-radius: 12px; padding: 18px 18px 16px;
-    transition: box-shadow .15s ease, transform .15s ease;
-  }
-  .ov-card:hover { box-shadow: 0 6px 16px rgba(34,64,92,.12); transform: translateY(-2px); }
-  .ov-card .kicker { font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: #8a94a0; margin-bottom: 4px; }
-  .ov-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
-  .ov-card p { font-size: .86rem; margin-bottom: 12px; }
-  .dot-row { display: flex; gap: 5px; }
-  .big-num { font-family: 'Marcellus', serif; font-size: 1.9rem; color: var(--navy); line-height: 1; }
-  .big-num small { font-family: 'Jost', sans-serif; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #8a94a0; display: block; margin-top: 4px; }
-
-  /* Variant C */
-  .lede {
-    font-family: 'Marcellus', serif;
-    font-size: clamp(1.25rem, 3vw, 1.7rem);
-    color: var(--navy);
-    max-width: 760px;
-    line-height: 1.45;
-    margin-bottom: 18px;
-  }
-  .lede .dot { width: 18px; height: 18px; vertical-align: -3px; margin: 0 2px; }
-  .stat-row { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 22px; border-top: 1px solid rgba(34,64,92,.12); padding-top: 18px; }
-  .stat { min-width: 120px; }
-  .stat .n { font-family: 'Marcellus', serif; font-size: 2rem; color: var(--navy); line-height: 1.1; }
-  .stat .l { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #8a94a0; }
   footer { text-align: center; padding: 30px 24px 48px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #8a7f68; }
+  @media (max-width: 560px) {
+    .strip, .mosaic { height: 48px; }
+    .strip-labels div { font-size: .45rem; }
+    .mosaic-label { width: 64px; font-size: .55rem; }
+    .mosaic-cap { margin-left: 78px; }
+    .mosaic div { font-size: .45rem; }
+  }
 </style>
 </head>
 <body>
 
 <div class="page-head">
-  <h1>Overview section: three ways</h1>
-  <p>Same content, three presentations. Each frame below is a drop-in replacement for the current overview section.</p>
+  <h1>Overview: colors first</h1>
+  <p>Three sketches where the overview is the colors themselves, grouped by palette, with as few words as possible.</p>
 </div>
 
 <div class="variant">
-  <div class="variant-label">Option A · Fact chips + map list</div>
-  <p class="variant-note">What's there now, refined. Reads top to bottom like a briefing; quietest of the three.</p>
+  <div class="variant-label">Option A · Labeled strips</div>
+  <p class="variant-note">Your idea: one full-width strip per color group, title above, names below. The differences between groups read as bands of color, top to bottom.</p>
   <div class="frame">
     <h2>Overview</h2>
-    <div class="rule"></div>
-    <p style="max-width:700px;">Everything on this page serves one evening: a black-tie wedding at Columbia Yacht Club over Labor Day weekend, built around the Capri Brights palette.</p>
-    <div class="facts">
-      <span>Columbia Yacht Club · Monroe Harbor</span>
-      <span>Labor Day weekend</span>
-      <span>Black tie</span>
-      <span>Champagne + white gown</span>
+    <p class="sub">Black tie · Columbia Yacht Club · Labor Day weekend · champagne + white gown</p>
+
+    <div class="group">
+      <div class="group-title">Decor palette</div>
+      <div class="strip">
+        <div style="background:#FBF8F0;"></div>
+        <div style="background:#F6E5A1;"></div>
+        <div style="background:#87C5DF;"></div>
+        <div style="background:#7E9D6B;"></div>
+        <div style="background:#C9A87A;"></div>
+      </div>
+      <div class="strip-labels"><div>Cream</div><div>Butter</div><div>Sky</div><div>Leaf</div><div>Rattan</div></div>
     </div>
-    <ul class="overview-list">
-      <li><strong>The colors:</strong> cream base, butter star, sky secondary, Capri accent, dark capri ink, leaf green and rattan texture.</li>
-      <li><strong>Who wears what:</strong> bride in champagne and white, bridesmaids pick from six yellows, three mothers claim three blues, men in black tuxedos.</li>
-      <li><strong>How it was built:</strong> a 15-step professional process applied to the real wedding.</li>
-      <li><strong>Before ordering:</strong> a checklist of fabric and lighting tests.</li>
-    </ul>
+
+    <div class="group">
+      <div class="group-title">Paper palette</div>
+      <div class="strip">
+        <div style="background:#FBF8F0;"></div>
+        <div style="background:#4595CB;"></div>
+        <div style="background:#1A5E96;"></div>
+        <div style="background:#F6E5A1;"></div>
+      </div>
+      <div class="strip-labels"><div>Cream ground</div><div>Capri · large type</div><div>Dark capri · small type</div><div>Butter accents</div></div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">Bridesmaids</div>
+      <div class="strip">
+        <div style="background:#F6E5A1;"></div>
+        <div style="background:#E1E39B;"></div>
+        <div style="background:#F0D462;"></div>
+        <div style="background:#E8C64A;"></div>
+        <div style="background:#E2B93B;"></div>
+        <div style="background:#D9D06B;"></div>
+      </div>
+      <div class="strip-labels"><div>Butter</div><div>Lemongrass</div><div>Daffodil</div><div>Sunbeam</div><div>Marigold</div><div>Citron</div></div>
+    </div>
+
+    <div class="group" style="margin-bottom:0;">
+      <div class="group-title">Mothers</div>
+      <div class="strip">
+        <div style="background:#94C6E5;"></div>
+        <div style="background:#4595CB;"></div>
+        <div style="background:#1A5E96;"></div>
+      </div>
+      <div class="strip-labels"><div>Light blue</div><div>Capri</div><div>Dark capri</div></div>
+    </div>
   </div>
 </div>
 
 <div class="variant">
-  <div class="variant-label">Option B · Card grid</div>
-  <p class="variant-note">The overview doubles as navigation: each card is a tappable door to its section, with a mini preview of what's inside. Most app-like.</p>
+  <div class="variant-label">Option B · Paint chip cards</div>
+  <p class="variant-note">Each group as a paint-store sample card: colors stacked as bands, group name on the card. Side by side, the groups' personalities are instantly comparable.</p>
   <div class="frame">
     <h2>Overview</h2>
-    <div class="rule"></div>
-    <div class="facts" style="margin-top:0;">
-      <span>Columbia Yacht Club</span>
-      <span>Labor Day weekend</span>
-      <span>Black tie</span>
-      <span>Champagne + white gown</span>
-    </div>
-    <div class="card-grid">
-      <a class="ov-card" href="#">
-        <div class="kicker">The palette</div>
-        <h3>Capri Brights</h3>
-        <p>Seven colors, each with a job.</p>
-        <div class="dot-row">
-          <span class="dot" style="background:#FBF8F0;"></span>
-          <span class="dot" style="background:#F6E5A1;"></span>
-          <span class="dot" style="background:#87C5DF;"></span>
-          <span class="dot" style="background:#4595CB;"></span>
-          <span class="dot" style="background:#1A5E96;"></span>
-          <span class="dot" style="background:#7E9D6B;"></span>
-          <span class="dot" style="background:#C9A87A;"></span>
-        </div>
-      </a>
-      <a class="ov-card" href="#">
-        <div class="kicker">Who wears what</div>
-        <h3>Menus, not assignments</h3>
-        <p>Maids in yellows, mothers in blues, men in black.</p>
-        <div class="dot-row">
-          <span class="dot" style="background:#F6E5A1;"></span>
-          <span class="dot" style="background:#F0D462;"></span>
-          <span class="dot" style="background:#E2B93B;"></span>
-          <span class="dot" style="background:#94C6E5;"></span>
-          <span class="dot" style="background:#4595CB;"></span>
-          <span class="dot" style="background:#1A5E96;"></span>
-          <span class="dot" style="background:#1b1b1b;"></span>
-        </div>
-      </a>
-      <a class="ov-card" href="#">
-        <div class="kicker">How it was built</div>
-        <h3>The process</h3>
-        <p>A professional framework, applied for real.</p>
-        <div class="big-num">15<small>steps · 4 phases</small></div>
-      </a>
-      <a class="ov-card" href="#">
-        <div class="kicker">Before ordering</div>
-        <h3>The checklist</h3>
-        <p>Fabric and lighting tests that gate every purchase.</p>
-        <div class="big-num">8<small>real-world checks</small></div>
-      </a>
+    <p class="sub">Black tie · Columbia Yacht Club · Labor Day weekend · champagne + white gown</p>
+    <div class="chip-grid">
+      <div class="paint-chip">
+        <div class="band" style="background:#FBF8F0;">Cream</div>
+        <div class="band" style="background:#F6E5A1;">Butter</div>
+        <div class="band" style="background:#87C5DF;">Sky</div>
+        <div class="band" style="background:#7E9D6B;">Leaf</div>
+        <div class="band" style="background:#C9A87A;">Rattan</div>
+        <div class="name"><h3>Decor</h3><span>The room</span></div>
+      </div>
+      <div class="paint-chip">
+        <div class="band" style="background:#FBF8F0;">Cream ground</div>
+        <div class="band" style="background:#4595CB;">Capri · large type</div>
+        <div class="band dark" style="background:#1A5E96;">Dark capri · small type</div>
+        <div class="band" style="background:#F6E5A1;">Butter accents</div>
+        <div class="name"><h3>Paper</h3><span>Print &amp; signage</span></div>
+      </div>
+      <div class="paint-chip">
+        <div class="band" style="background:#F6E5A1;">Butter</div>
+        <div class="band" style="background:#E1E39B;">Lemongrass</div>
+        <div class="band" style="background:#F0D462;">Daffodil</div>
+        <div class="band" style="background:#E8C64A;">Sunbeam</div>
+        <div class="band" style="background:#E2B93B;">Marigold</div>
+        <div class="band" style="background:#D9D06B;">Citron</div>
+        <div class="name"><h3>Bridesmaids</h3><span>Pick any one</span></div>
+      </div>
+      <div class="paint-chip">
+        <div class="band" style="background:#94C6E5;">Light blue</div>
+        <div class="band" style="background:#4595CB;">Capri</div>
+        <div class="band dark" style="background:#1A5E96;">Dark capri</div>
+        <div class="band dark" style="background:#1b1b1b;">Black tuxedos</div>
+        <div class="name"><h3>Mothers &amp; men</h3><span>One each · all men</span></div>
+      </div>
     </div>
   </div>
 </div>
 
 <div class="variant">
-  <div class="variant-label">Option C · Editorial lede</div>
-  <p class="variant-note">A magazine opening: one big sentence with the palette woven in as dots, then a quiet stat row. Most elegant, least structured.</p>
+  <div class="variant-label">Option C · Weighted mosaic</div>
+  <p class="variant-note">Strips sized by how much of the event each color actually covers, so the differences in amount show, not just the hues. Menu rows stay equal because people choose.</p>
   <div class="frame">
-    <h2 style="font-size:1rem; letter-spacing:.2em; text-transform:uppercase; font-family:'Jost',sans-serif; color:#8a94a0; margin-bottom:14px;">Overview</h2>
-    <p class="lede">One evening on the water: black tie at Columbia Yacht Club, Labor Day weekend, dressed in cream
-      <span class="dot" style="background:#FBF8F0;"></span>, butter
-      <span class="dot" style="background:#F6E5A1;"></span>, sky
-      <span class="dot" style="background:#87C5DF;"></span>, Capri
-      <span class="dot" style="background:#4595CB;"></span> and leaf green
-      <span class="dot" style="background:#7E9D6B;"></span> around a champagne and white gown.</p>
-    <p style="max-width:680px; font-size:.95rem;">Bridesmaids choose their own yellow, the three mothers each claim a blue, the men anchor in black. The rest of this page is the palette in detail, the menus, the process that produced it, and the checks to run before anyone orders.</p>
-    <div class="stat-row">
-      <div class="stat"><div class="n">7</div><div class="l">palette colors</div></div>
-      <div class="stat"><div class="n">6</div><div class="l">bridesmaid yellows</div></div>
-      <div class="stat"><div class="n">3</div><div class="l">mothers' blues</div></div>
-      <div class="stat"><div class="n">15</div><div class="l">process steps</div></div>
+    <h2>Overview</h2>
+    <p class="sub">Black tie · Columbia Yacht Club · Labor Day weekend · champagne + white gown</p>
+
+    <div class="mosaic-row">
+      <div class="mosaic-label">Decor</div>
+      <div class="mosaic">
+        <div style="background:#FBF8F0; flex:50;">Cream 50</div>
+        <div style="background:#F6E5A1; flex:25;">Butter 25</div>
+        <div style="background:#87C5DF; flex:15;">Sky 15</div>
+        <div style="background:#7E9D6B; flex:5;"></div>
+        <div style="background:#C9A87A; flex:5;"></div>
+      </div>
+    </div>
+    <p class="mosaic-cap" style="margin-bottom:14px;">Sized by share of the room. The two thin bands: leaf green and rattan.</p>
+
+    <div class="mosaic-row">
+      <div class="mosaic-label">Paper</div>
+      <div class="mosaic">
+        <div style="background:#FBF8F0; flex:70;">Cream ground</div>
+        <div class="dk" style="background:#1A5E96; flex:14;">Ink</div>
+        <div class="dk" style="background:#4595CB; flex:10;">Type</div>
+        <div style="background:#F6E5A1; flex:6;"></div>
+      </div>
+    </div>
+
+    <div class="mosaic-row">
+      <div class="mosaic-label">Bridesmaids</div>
+      <div class="mosaic">
+        <div style="background:#F6E5A1; flex:1;">Butter</div>
+        <div style="background:#E1E39B; flex:1;">Lemon&shy;grass</div>
+        <div style="background:#F0D462; flex:1;">Daffodil</div>
+        <div style="background:#E8C64A; flex:1;">Sunbeam</div>
+        <div style="background:#E2B93B; flex:1;">Marigold</div>
+        <div style="background:#D9D06B; flex:1;">Citron</div>
+      </div>
+    </div>
+
+    <div class="mosaic-row" style="margin-bottom:0;">
+      <div class="mosaic-label">Mothers</div>
+      <div class="mosaic">
+        <div style="background:#94C6E5; flex:1;">Light blue</div>
+        <div class="dk" style="background:#4595CB; flex:1;">Capri</div>
+        <div class="dk" style="background:#1A5E96; flex:1;">Dark capri</div>
+      </div>
     </div>
   </div>
 </div>
 
-<footer>Overview · Three presentations</footer>
+<footer>Overview · Colors first · Three sketches</footer>
 
 </body>
 </html>
