@@ -7,20 +7,19 @@ Context for anyone (or any AI session) picking this up. The site is `index.html`
 - Labor Day weekend, black tie, evening
 - Bride's gown: champagne and white (fixed reference; whites/creams reserved for her)
 
-## Current palette: Capri Brights
-- Warm cream #FBF8F0, base ~50%
-- Butter yellow #F6E5A1, primary ~25% (lightened from #F3DE8A on request)
-- Sky blue #87C5DF, secondary ~10%
-- Dark capri #1A5E96, anchor ~5% (navy was rejected as too dark and boring for summer)
-- Leaf green #7E9D6B, greenery ~5% (added for plants)
-- Rattan #C9A87A, texture ~5%
+## Current page (remade Dec 30, 2026)
+Three sections: Overview (lineup drawing, outfit colors, paper goods colors), Black tie, Outfits. Outfits follow the Claude doc "Wedding colors: the basics". The earlier full page (process, alternates, checklist, gown photos) is kept at `previous.html`, not linked.
 
-## Attire decisions
-- Bridesmaids: all yellow, each picks her own shade from a six-yellow menu (butter, lemongrass, daffodil, sunbeam, marigold, citron; nothing close to white). Patterns are ok if mainly these yellows; the print's ground (background color) is never white or ivory. Any silhouette, duplicates fine.
-- Mothers: exactly three mothers, three options, each claims her own: light blue #94C6E5, Capri blue #2E7EC2, dark capri #1A5E96. One hue stepped light to dark so any combination coheres. MOB picks first.
-- Groom, groomsmen, fathers: black tuxedos, white shirts, black bow ties; color only in boutonnieres/pocket squares.
-- Flower girl: cream with butter sash. Ring bearer: formal, simple butter or blue accessory.
-- A dress code section on the page covers black tie once; role cards still repeat it (user said not to remove the repeats yet).
+## Outfits
+- All dresses: shades of one hue, heavy luminous fabric, not too pale, tone-on-tone patterns welcome, no heavy bling or sparkle
+- Bridesmaids, light yellow: butter #F6E5A1, warm lemon #F7E67F, primrose #F4EE9A. Yellow with light blue patterns could work.
+- Moms, light blue: powder blue #B3D4EC, sky #87C5DF, light capri #69ADD8. The doc still marks these "not decided".
+- Groom and groomsmen: black tuxedo, white shirt, black bow tie, white pocket square, no bright blue ties
+- Flower girl, ring bearer and fathers are not in the doc, so they are not on the page
+
+## Paper goods (unchanged)
+Cream #FBF8F0, butter #F6E5A1, sky #87C5DF, Capri #2E7EC2, dark capri #1A5E96, leaf green #7E9D6B, rattan #C9A87A.
+Open: the doc lists the Capri anchor as #2A7FBF; the site uses #2E7EC2.
 
 ## History, briefly
 - Started from the user's Pinterest Riviera board: butter + French blue + cream (Riviera Coastal).
@@ -30,6 +29,5 @@ Context for anyone (or any AI session) picking this up. The site is `index.html`
 
 ## Still to do in the real world (also on the page's checklist)
 - Hold every yellow and the pale blues against the actual gown in daylight and flash
-- Evening-light test on the ship for dark capri next to black tuxedos
 - Collect first/second choices and photos from maids and mothers before any orders
 - Venue walkthrough for rooms and deck lighting
