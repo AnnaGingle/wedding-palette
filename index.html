@@ -300,6 +300,36 @@
     border-radius: 4px;
   }
 
+  html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 64px; }
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    padding: 10px 16px;
+    background: rgba(251,248,240,.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(34,64,92,.12);
+  }
+  .topnav a {
+    font-size: .7rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .topnav a:hover { background: var(--butter-soft); }
+  .overview-list { list-style: none; max-width: 720px; margin-top: 14px; }
+  .overview-list li { padding: 7px 0; border-bottom: 1px solid rgba(34,64,92,.08); font-size: .95rem; }
+  .overview-list strong { color: var(--navy); font-weight: 500; }
+
   footer {
     text-align: center;
     padding: 40px 24px 56px;
@@ -320,6 +350,18 @@
 
 <div class="awning"></div>
 
+<nav class="topnav" aria-label="Page sections">
+  <a href="#overview">Overview</a>
+  <a href="#colors">Colors</a>
+  <a href="#side-by-side">Side by side</a>
+  <a href="#dress-code">Dress code</a>
+  <a href="#who">Who wears what</a>
+  <a href="#process">Process</a>
+  <a href="#alternates">Alternates</a>
+  <a href="#checklist">Checklist</a>
+  <a href="#sources">Sources</a>
+</nav>
+
 <header>
   <div class="eyebrow">Anna's Wedding · Columbia Yacht Club</div>
   <h1>The Capri Brights Palette</h1>
@@ -328,14 +370,32 @@
 
 <div class="awning blue"></div>
 
-<section class="why">
+<section id="overview" style="padding-bottom: 24px;">
+  <h2>Overview</h2>
+  <div class="rule"></div>
+  <p style="max-width:720px;">Everything on this page serves one evening: a black-tie wedding at Columbia Yacht Club over Labor Day weekend, built around the Capri Brights palette.</p>
+  <div class="facts">
+    <span>Columbia Yacht Club · Monroe Harbor</span>
+    <span>Labor Day weekend</span>
+    <span>Black tie</span>
+    <span>Champagne + white gown</span>
+  </div>
+  <ul class="overview-list">
+    <li><strong>The colors:</strong> cream base, butter yellow star, sky blue secondary, Capri accent, dark capri ink, leaf green and rattan for texture.</li>
+    <li><strong>Who wears what:</strong> bride in champagne and white, bridesmaids each pick from a menu of six yellows, the three mothers each claim one of three blues, men in black tuxedos.</li>
+    <li><strong>How it was built:</strong> a 15-step professional process applied to the real wedding, with the steps still left to do in person.</li>
+    <li><strong>Before ordering:</strong> a checklist of real-world fabric and lighting tests.</li>
+  </ul>
+</section>
+
+<section class="why" id="why">
   <h2>Why this palette</h2>
   <div class="rule"></div>
   <p>Your board is remarkably consistent. Nearly every pin repeats the same three ideas: a soft butter yellow (never neon lemon), a sky-to-French blue, and a large amount of warm white space. Navy shows up only in small doses, in rope motifs, monograms, and calligraphy, and natural textures like rattan, jute, and sand keep everything from reading as flat or preppy.</p>
   <p>The palette below simply names what the board already chose. The proportions matter as much as the colors: cream is the canvas, yellow is the star, the blues are the counterweight, and greenery and naturals are the trim. Hold those ratios and everything from invitations to attire will match the board automatically.</p>
 </section>
 
-<section>
+<section id="colors">
   <h2>The colors</h2>
   <div class="rule"></div>
   <div class="swatches">
@@ -414,7 +474,7 @@
   </div>
 </section>
 
-<section style="padding-top: 0;">
+<section style="padding-top: 0;" id="side-by-side">
   <h2>Side by side</h2>
   <div class="rule"></div>
 
@@ -489,7 +549,7 @@
 
 <div class="awning blue"></div>
 
-<section>
+<section id="dress-code">
   <h2>Dress code: black tie</h2>
   <div class="rule"></div>
   <p style="max-width:720px; margin-bottom:16px;">One standard for the whole evening, so the color sections below only have to talk about color. Black tie at Columbia Yacht Club, on the water, Labor Day weekend.</p>
@@ -520,7 +580,7 @@
 
 <div class="awning"></div>
 
-<section>
+<section id="who">
   <h2>Who wears what</h2>
   <div class="rule"></div>
   <div class="attire">
@@ -625,7 +685,7 @@
 
 <div class="awning"></div>
 
-<section>
+<section id="alternates">
   <h2>Alternate palettes</h2>
   <div class="rule"></div>
   <p style="max-width:720px; margin-bottom:36px;">Two earlier versions of the same Riviera story, kept for comparison. Each swaps the anchor color; Capri Brights above is the one that won.</p>
@@ -677,16 +737,10 @@
 
 <div class="awning blue"></div>
 
-<section>
+<section id="process">
   <h2>The professional process, step by step</h2>
   <div class="rule"></div>
   <p style="max-width:760px;">The palettes above are the output. This section shows the process that produces them, so you can repeat it with any inspiration. It follows the 15-step framework in Cathryn Haight's wedding color guide for The Knot, applied to your real wedding below. Where a step needs something only you can do in person, it's marked as your move.</p>
-  <div class="facts">
-    <span>Columbia Yacht Club · Monroe Harbor</span>
-    <span>Labor Day weekend</span>
-    <span>Black tie</span>
-    <span>Champagne + white gown</span>
-  </div>
 
   <div class="phase">Phase 1 · Steps 1 to 7</div>
   <div class="phase-title">Discover your visual language</div>
@@ -794,7 +848,7 @@
   </div>
 </section>
 
-<section>
+<section id="checklist">
   <h2>Before anyone orders a dress</h2>
   <div class="rule"></div>
   <ul class="checklist">
@@ -809,7 +863,7 @@
   </ul>
 </section>
 
-<section>
+<section id="sources">
   <h2>Sources</h2>
   <div class="rule"></div>
   <ul class="sources">
