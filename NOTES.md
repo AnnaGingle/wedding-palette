@@ -36,3 +36,7 @@ Context for anyone (or any AI session) picking this up. The site is `index.html`
 
 ## Dress search page
 - `dress-search.html` ("Finding your dress: notes from Anna") holds plain language search tips for moms and bridesmaids. It is linked from the bottom of the dress guidelines section on `outfits.html` and links back only to `outfits.html`. The same tips live in the Claude doc "Searching for dresses online".
+
+## Moms' example photos on outfits.html
+- A wide row (`.photos.wide`) holds group examples: `mom-light-capri-trio.jpg` (light capri, also called silver capri) and `mom-capri-collage.jpg` (capri blue, replaced the "Coming soon" tile).
+- The row of single dresses below it gained `mom-dark-capri-lace.jpg` as a second dark capri example.
