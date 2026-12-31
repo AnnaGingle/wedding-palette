@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<title>Secondary blue options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: only light;
+    --cream: #FBF8F0;
+    --navy: #22405C;
+    --ink: #2B3A48;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Jost', sans-serif; font-weight: 300; color: var(--ink); background: var(--cream); line-height: 1.6; }
+  h1, h2, h3 { font-family: 'Marcellus', serif; font-weight: 400; color: var(--navy); }
+  header { text-align: center; padding: 56px 24px 32px; }
+  header h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin-bottom: 10px; }
+  header p { max-width: 620px; margin: 0 auto; }
+  section { max-width: 920px; margin: 0 auto; padding: 28px 24px; }
+  .option {
+    background: #fff;
+    border: 1px solid rgba(34,64,92,.14);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 26px;
+  }
+  .option h2 { font-size: 1.3rem; margin-bottom: 2px; }
+  .option .sub { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #8a94a0; margin-bottom: 16px; }
+  .strip { display: grid; grid-template-columns: repeat(7, 1fr); border-radius: 8px; overflow: hidden; border: 1px solid rgba(34,64,92,.15); }
+  .strip div { height: 84px; }
+  .labels { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 6px 0 14px; }
+  .labels div { font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; text-align: center; color: #6b7783; line-height: 1.4; }
+  .stripe-demo { height: 40px; border-radius: 8px; border: 1px solid rgba(34,64,92,.15); margin-bottom: 6px; }
+  .demo-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #8a94a0; margin-bottom: 14px; }
+  .pc { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pc h3 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+  .pc ul { list-style: none; }
+  .pc li { font-size: .92rem; padding: 5px 0 5px 18px; position: relative; border-bottom: 1px solid rgba(34,64,92,.07); }
+  .pros li::before { content: "+"; position: absolute; left: 2px; color: #4a7c59; font-weight: 500; }
+  .cons li::before { content: "–"; position: absolute; left: 2px; color: #a0522d; font-weight: 500; }
+  .tag { display: inline-block; font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; border-radius: 999px; padding: 2px 10px; margin-left: 8px; vertical-align: middle; }
+  .current { background: #F9EDC2; color: var(--navy); }
+  .ramp-note { background: #E8F1F9; border-radius: 10px; padding: 18px 20px; font-size: .92rem; max-width: 720px; }
+  .ramp-note strong { color: var(--navy); }
+  .mothers { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 8px; overflow: hidden; border: 1px solid rgba(34,64,92,.15); max-width: 400px; margin: 10px 0 4px; }
+  .mothers div { height: 54px; }
+  @media (max-width: 560px) {
+    .pc { grid-template-columns: 1fr; }
+    .strip div { height: 60px; }
+    .labels div { font-size: .5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>The secondary blue slot</h1>
+  <p>Four candidates for the big-surface blue (striped tablecloths, awnings, large fabric), each shown inside the full palette, with a cabana-stripe preview and the tradeoffs. Everything else stays fixed: cream, butter, Capri accent, dark capri ink, leaf green, rattan.</p>
+</header>
+
+<section>
+
+  <div class="option">
+    <h2>Option A · Sky <span class="tag current">What we have now</span></h2>
+    <div class="sub">#87C5DF · a slightly warmer, boardwalk blue</div>
+    <div class="strip">
+      <div style="background:#FBF8F0;"></div>
+      <div style="background:#F6E5A1;"></div>
+      <div style="background:#87C5DF;"></div>
+      <div style="background:#4595CB;"></div>
+      <div style="background:#1A5E96;"></div>
+      <div style="background:#7E9D6B;"></div>
+      <div style="background:#C9A87A;"></div>
+    </div>
+    <div class="labels">
+      <div>Cream</div><div>Butter</div><div>Sky<br>#87C5DF</div><div>Capri</div><div>Dark capri</div><div>Leaf green</div><div>Rattan</div>
+    </div>
+    <div class="stripe-demo" style="background: repeating-linear-gradient(90deg, #87C5DF 0 36px, #FBF8F0 36px 72px);"></div>
+    <div class="demo-label">Cabana stripe preview</div>
+    <div class="pc">
+      <div class="pros"><h3>Pros</h3><ul>
+        <li>Straight off your Pinterest board; it's the blue in the umbrella and stripe pins</li>
+        <li>Faint warm lean flatters the butter next to it</li>
+        <li>Clearly different from every mothers' menu color, so no dress matches the decor</li>
+      </ul></div>
+      <div class="cons"><h3>Cons</h3><ul>
+        <li>A second blue hue, so the blue system isn't perfectly unified</li>
+        <li>The slight undertone difference from Capri is visible in ribbon and stationery side by sides</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="option">
+    <h2>Option B · Light capri</h2>
+    <div class="sub">#94C6E5 · the Capri hue tinted; same as the mothers' lightest step</div>
+    <div class="strip">
+      <div style="background:#FBF8F0;"></div>
+      <div style="background:#F6E5A1;"></div>
+      <div style="background:#94C6E5;"></div>
+      <div style="background:#4595CB;"></div>
+      <div style="background:#1A5E96;"></div>
+      <div style="background:#7E9D6B;"></div>
+      <div style="background:#C9A87A;"></div>
+    </div>
+    <div class="labels">
+      <div>Cream</div><div>Butter</div><div>Light capri<br>#94C6E5</div><div>Capri</div><div>Dark capri</div><div>Leaf green</div><div>Rattan</div>
+    </div>
+    <div class="stripe-demo" style="background: repeating-linear-gradient(90deg, #94C6E5 0 36px, #FBF8F0 36px 72px);"></div>
+    <div class="demo-label">Cabana stripe preview</div>
+    <div class="pc">
+      <div class="pros"><h3>Pros</h3><ul>
+        <li>Perfectly unified: every blue on the page becomes one hue in steps</li>
+        <li>Ribbon, glassware and stationery blues all match by construction</li>
+      </ul></div>
+      <div class="cons"><h3>Cons</h3><ul>
+        <li>Identical to the mothers' light blue, so whoever picks it matches the tablecloths in photos</li>
+        <li>Slightly cooler against butter than sky</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="option">
+    <h2>Option C · Pale capri</h2>
+    <div class="sub">#A9D4F0 · the Capri hue, one tint lighter than any mother's dress</div>
+    <div class="strip">
+      <div style="background:#FBF8F0;"></div>
+      <div style="background:#F6E5A1;"></div>
+      <div style="background:#A9D4F0;"></div>
+      <div style="background:#4595CB;"></div>
+      <div style="background:#1A5E96;"></div>
+      <div style="background:#7E9D6B;"></div>
+      <div style="background:#C9A87A;"></div>
+    </div>
+    <div class="labels">
+      <div>Cream</div><div>Butter</div><div>Pale capri<br>#A9D4F0</div><div>Capri</div><div>Dark capri</div><div>Leaf green</div><div>Rattan</div>
+    </div>
+    <div class="stripe-demo" style="background: repeating-linear-gradient(90deg, #A9D4F0 0 36px, #FBF8F0 36px 72px);"></div>
+    <div class="demo-label">Cabana stripe preview</div>
+    <div class="pc">
+      <div class="pros"><h3>Pros</h3><ul>
+        <li>Unified Capri hue and no collision: sits clearly a step lighter than the mothers' lightest dress</li>
+        <li>Airiest of the four; the most "white space" feel while still reading blue</li>
+      </ul></div>
+      <div class="cons"><h3>Cons</h3><ul>
+        <li>Can wash toward cream in harsh midday sun or heavy flash</li>
+        <li>Stripes read fainter and less playful</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="option">
+    <h2>Option D · Mid light capri</h2>
+    <div class="sub">#69ADD8 · the Capri hue, a step deeper than the mothers' lightest</div>
+    <div class="strip">
+      <div style="background:#FBF8F0;"></div>
+      <div style="background:#F6E5A1;"></div>
+      <div style="background:#69ADD8;"></div>
+      <div style="background:#4595CB;"></div>
+      <div style="background:#1A5E96;"></div>
+      <div style="background:#7E9D6B;"></div>
+      <div style="background:#C9A87A;"></div>
+    </div>
+    <div class="labels">
+      <div>Cream</div><div>Butter</div><div>Mid capri<br>#69ADD8</div><div>Capri</div><div>Dark capri</div><div>Leaf green</div><div>Rattan</div>
+    </div>
+    <div class="stripe-demo" style="background: repeating-linear-gradient(90deg, #69ADD8 0 36px, #FBF8F0 36px 72px);"></div>
+    <div class="demo-label">Cabana stripe preview</div>
+    <div class="pc">
+      <div class="pros"><h3>Pros</h3><ul>
+        <li>Unified hue with real presence; the boldest, most beach-club stripes</li>
+        <li>Holds its color in every lighting condition</li>
+      </ul></div>
+      <div class="cons"><h3>Cons</h3><ul>
+        <li>Starts competing with butter for attention on big surfaces</li>
+        <li>Narrows the visible gap to the Capri accent, flattening the hierarchy</li>
+        <li>Close to a mothers' mid step, mild dress-and-decor collision risk</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="ramp-note">
+    <strong>Collision check:</strong> the mothers wear light blue #94C6E5, Capri #4595CB and dark capri #1A5E96, shown below. Option B equals the first of these; options A, C and D keep all three dresses distinct from the table linens.
+    <div class="mothers">
+      <div style="background:#94C6E5;"></div>
+      <div style="background:#4595CB;"></div>
+      <div style="background:#1A5E96;"></div>
+    </div>
+  </div>
+
+</section>
+
+<footer style="text-align:center; padding: 32px 24px 48px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #8a94a0;">Secondary blue · Four options</footer>
+
+</body>
+</html>
