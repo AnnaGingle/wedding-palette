@@ -43,3 +43,8 @@ Context for anyone (or any AI session) picking this up. The site is `index.html`
 
 ## Social preview
 - `outfits.html` has Open Graph tags pointing at `social-preview.png`, a plain capri blue (#2A7FBF) swatch, so link previews show the swatch and not a photo from the page.
+
+## Paper goods palette page
+- `paper-goods.html` is a standalone page with three paper goods options. It is not linked from any other page and links to none, on purpose.
+- Same in all three: capri blue #2A7FBF for large text and monograms (4.1 to 1 on cream, large text only), dark capri #175482 for small text (7.5 to 1 on cream; deeper than the outfits page's #1A5E96), warm cream #FBF8F0 paper.
+- Options differ by stripe color (pinstripes, striped decor, website): 1 capri blue, 2 sky blue #87C5DF, 3 butter #F6E5A1. No option chosen yet.
