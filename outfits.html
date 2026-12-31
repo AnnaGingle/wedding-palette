@@ -45,7 +45,9 @@
     .n5 { grid-template-columns: repeat(3, 1fr); }
     .n4 { grid-template-columns: repeat(2, 1fr); }
     .photos { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .photos.four { grid-template-columns: repeat(2, 130px); gap: 20px; }
+    .photos.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .four .soon { font-size: .85rem; line-height: 1.35; padding: 4px; }
+    .four figcaption { font-size: .8rem; line-height: 1.35; }
     .chip { height: 84px; }
     .anchor .chip { height: 150px; }
     .hex { letter-spacing: .06em; }
