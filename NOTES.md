@@ -40,3 +40,6 @@ Context for anyone (or any AI session) picking this up. The site is `index.html`
 ## Moms' example photos on outfits.html
 - A wide row (`.photos.wide`) holds group examples: `mom-light-capri-trio.jpg` (light capri, also called silver capri) and `mom-capri-collage.jpg` (capri blue, replaced the "Coming soon" tile).
 - The row of single dresses below it gained `mom-dark-capri-lace.jpg` as a second dark capri example.
+
+## Social preview
+- `outfits.html` has Open Graph tags pointing at `social-preview.png`, a plain capri blue (#2A7FBF) swatch, so link previews show the swatch and not a photo from the page.
